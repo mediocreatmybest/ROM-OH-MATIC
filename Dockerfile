@@ -66,11 +66,11 @@ ENV LANG=en_US.UTF-8 \
 # ----------------------------------------------------------------------
 # Alpine base
 # ----------------------------------------------------------------------
-FROM alpine:3.24 AS base-alpine
+FROM alpine:3.25 AS base-alpine
 
 # The release series, matching the FROM tag above -- see the note in the
 # base-ubuntu stage for why this is a literal and not a shared ARG.
-ENV DISTRIBUTION_VERSION=3.24
+ENV DISTRIBUTION_VERSION=3.25
 
 # --no-cache fetches the index per operation and discards it, so nothing
 # persists in /var/cache/apk. bash: the scripts use bash-specific syntax and
