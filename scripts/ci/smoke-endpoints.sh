@@ -27,7 +27,11 @@ if [ "$ready" != "true" ]; then
 fi
 
 echo "== Verifying expected page content =="
-curl -sf "$url" | grep -q 'ROM-o-matic' || {
+page=$(curl -sf "$url") || {
+  echo "Root page request failed"
+  exit 1
+}
+grep -q 'ROM-o-matic' <<< "$page" || {
   echo "Root page did not contain the expected ROM-o-matic identifier"
   exit 1
 }

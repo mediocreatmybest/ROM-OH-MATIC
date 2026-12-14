@@ -61,7 +61,7 @@ fi
 echo "== Confirming the certificate sections are not in the served page =="
 page=$(curl -sf "$url/")
 for marker in 'id="trust"' 'id="secureboot"' 'id="sign_consent"' 'id="verify_button"' 'trust_cert_file' 'sign_key_file'; do
-  if printf '%s' "$page" | grep -q "$marker"; then
+  if grep -q "$marker" <<< "$page"; then
     echo "Found \"$marker\" in the default page; the certificate sections should not be served"
     exit 1
   fi
@@ -118,7 +118,7 @@ response=$(curl -s --max-time 60 \
   -F 'VERIFY_BINARY=@/tmp/default-off.pem' \
   "$url/verify.fcgi")
 echo "Response: ${response}"
-printf '%s' "$response" | grep -qi 'not enabled' || {
+grep -qi 'not enabled' <<< "$response" || {
   echo "verify.fcgi did not refuse with the expected not-enabled error"
   exit 1
 }

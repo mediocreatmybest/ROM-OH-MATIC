@@ -88,7 +88,7 @@ response=$(curl -s --max-time 30 \
   -F 'VERIFY_BINARY=@/tmp/signed.efi' \
   "$verify_url")
 echo "Response: ${response}"
-echo "$response" | grep -q '"verified":true' || {
+grep -q '"verified":true' <<< "$response" || {
   echo "verify.fcgi did not report a match for the correct certificate"
   diagnostic_snapshot "immediately after the failed request above"
   # Untruncated -- a tail here previously let the periodic health-check
@@ -142,7 +142,7 @@ echo "$response" | grep -q '"verified":true' || {
 
   exit 1
 }
-echo "$response" | grep -q '"reason":"match"' || {
+grep -q '"reason":"match"' <<< "$response" || {
   echo "verify.fcgi reported verified:true but not reason:match"
   exit 1
 }
@@ -153,11 +153,11 @@ response=$(curl -s --max-time 30 \
   -F 'VERIFY_BINARY=@/tmp/signed.efi' \
   "$verify_url")
 echo "Response: ${response}"
-echo "$response" | grep -q '"verified":false' || {
+grep -q '"verified":false' <<< "$response" || {
   echo "verify.fcgi did not report a mismatch for the wrong certificate"
   exit 1
 }
-echo "$response" | grep -q '"reason":"mismatch"' || {
+grep -q '"reason":"mismatch"' <<< "$response" || {
   echo "verify.fcgi reported verified:false but not reason:mismatch"
   exit 1
 }
@@ -185,7 +185,7 @@ response=$(curl -s --max-time 30 \
   -F 'VERIFY_BINARY=@/tmp/unsigned.efi' \
   "$verify_url")
 echo "Response: ${response}"
-echo "$response" | grep -q '"reason":"unsigned"' || {
+grep -q '"reason":"unsigned"' <<< "$response" || {
   echo "verify.fcgi did not classify an unsigned binary as reason:unsigned"
   exit 1
 }
@@ -198,7 +198,7 @@ response=$(curl -s --max-time 30 \
   -F 'VERIFY_BINARY=@/tmp/garbage.bin' \
   "$verify_url")
 echo "Response: ${response}"
-echo "$response" | grep -q '"reason":"invalid"' || {
+grep -q '"reason":"invalid"' <<< "$response" || {
   echo "verify.fcgi did not classify garbage input as reason:invalid"
   exit 1
 }
